@@ -1,2 +1,0 @@
-import{j as a}from"./query-DPORII5l.js";import{R as s}from"./router-CpvelbLP.js";import{c as l}from"./index-D6D8Xai4.js";const n=s.forwardRef(({className:r,type:e="text",...o},t)=>a.jsx("input",{ref:t,type:e,className:l("flex h-10 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder-gray-400 transition focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 disabled:cursor-not-allowed disabled:opacity-50",r),...o}));n.displayName="Input";export{n as I};
-//# sourceMappingURL=input-D73gaHL7.js.map
