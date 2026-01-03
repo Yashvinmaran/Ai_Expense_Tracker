@@ -1,5 +1,0 @@
-/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/api-gateway/src/main/java/com/expensetracker/gateway/config/GatewayConfig.java
-/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/api-gateway/src/main/java/com/expensetracker/gateway/filter/GlobalErrorFilter.java
-/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/api-gateway/src/main/java/com/expensetracker/gateway/config/SecurityConfig.java
-/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/api-gateway/src/main/java/com/expensetracker/gateway/filter/AuthenticationFilter.java
-/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/api-gateway/src/main/java/com/expensetracker/gateway/GatewayApplication.java

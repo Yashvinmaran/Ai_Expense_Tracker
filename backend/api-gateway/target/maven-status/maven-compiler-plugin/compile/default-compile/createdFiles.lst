@@ -1,6 +1,0 @@
-com/expensetracker/gateway/filter/GlobalErrorFilter.class
-com/expensetracker/gateway/config/GatewayConfig.class
-com/expensetracker/gateway/config/SecurityConfig.class
-com/expensetracker/gateway/filter/AuthenticationFilter$Config.class
-com/expensetracker/gateway/filter/AuthenticationFilter.class
-com/expensetracker/gateway/GatewayApplication.class
