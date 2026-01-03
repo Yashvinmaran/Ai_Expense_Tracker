@@ -1,0 +1,22 @@
+# Logs
+logs/
+
+# Build artifacts
+backend/*/target/
+frontend/node_modules/
+frontend/dist/
+
+# Uploads
+uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.local

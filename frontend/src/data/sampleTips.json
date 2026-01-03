@@ -1,0 +1,19 @@
+{
+  "tips": [
+    {
+      "priority": "HIGH",
+      "title": "Food Overspending",
+      "message": "You spent 30% more on food this month. Try cooking at home twice a week."
+    },
+    {
+      "priority": "MEDIUM",
+      "title": "Subscriptions Review",
+      "message": "You have 5 active subscriptions. Consider cancelling unused ones."
+    },
+    {
+      "priority": "LOW",
+      "title": "Savings Opportunity",
+      "message": "Great job saving on transport! You saved ₹1,200 this month."
+    }
+  ]
+}

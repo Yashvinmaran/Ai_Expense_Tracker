@@ -1,0 +1,203 @@
+# ===================================================================
+# API Gateway Configuration
+# Environment: local/development
+# Description: Centralized configuration for Spring Cloud Gateway
+# ===================================================================
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:default}
+  
+  # Redis Configuration for Rate Limiting
+  redis:
+    host: ${SPRING_REDIS_HOST:localhost}
+    port: ${SPRING_REDIS_PORT:6379}
+    timeout: 2000
+    lettuce:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+  
+  cloud:
+    gateway:
+      # Global CORS Configuration
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowed-origins:
+              - "http://localhost:5173"
+              - "http://localhost:3000"
+              - "http://localhost:3001"
+              - "http://localhost:4173"
+            allowed-methods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - PATCH
+              - OPTIONS
+            allowed-headers:
+              - "*"
+            allow-credentials: true
+            max-age: 3600
+      
+      # Default filters applied to all routes
+      default-filters:
+        - name: RequestRateLimiter
+          args:
+            redis-rate-limiter.replenishRate: 100
+            redis-rate-limiter.burstCapacity: 200
+      
+      # Route Definitions
+      routes:
+        # Auth Service
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+          filters:
+            - RewritePath=/api/auth/(?<path>.*), /$\{path}
+            - RemoveRequestHeader=Cookie
+        
+        # Profile Service
+        - id: profile-service
+          uri: lb://profile-service
+          predicates:
+            - Path=/api/profiles/**
+          filters:
+            - RewritePath=/api/profiles/(?<path>.*), /$\{path}
+        
+        # Expense Service
+        - id: expense-service
+          uri: lb://expense-service
+          predicates:
+            - Path=/api/expenses/**
+          filters:
+            - RewritePath=/api/expenses/(?<path>.*), /$\{path}
+        
+        # Budget Service
+        - id: budget-service
+          uri: lb://budget-service
+          predicates:
+            - Path=/api/budgets/**
+          filters:
+            - RewritePath=/api/budgets/(?<path>.*), /$\{path}
+        
+        # AI Service
+        - id: ai-service
+          uri: lb://ai-service
+          predicates:
+            - Path=/api/ai/**
+          filters:
+            - RewritePath=/api/ai/(?<path>.*), /$\{path}
+        
+        # Notification Service
+        - id: notification-service
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/**
+          filters:
+            - RewritePath=/api/notifications/(?<path>.*), /$\{path}
+        
+        # Analytics Service
+        - id: analytics-service
+          uri: lb://analytics-service
+          predicates:
+            - Path=/api/analytics/**
+          filters:
+            - RewritePath=/api/analytics/(?<path>.*), /$\{path}
+        
+        # Health Check Routes (bypass auth)
+        - id: auth-health
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/actuator/health/**
+          filters:
+            - RewritePath=/api/auth/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+        
+        - id: profile-health
+          uri: lb://profile-service
+          predicates:
+            - Path=/api/profiles/actuator/health/**
+          filters:
+            - RewritePath=/api/profiles/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+        
+        - id: expense-health
+          uri: lb://expense-service
+          predicates:
+            - Path=/api/expenses/actuator/health/**
+          filters:
+            - RewritePath=/api/expenses/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+        
+        - id: budget-health
+          uri: lb://budget-service
+          predicates:
+            - Path=/api/budgets/actuator/health/**
+          filters:
+            - RewritePath=/api/budgets/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+        
+        - id: ai-health
+          uri: lb://ai-service
+          predicates:
+            - Path=/api/ai/actuator/health/**
+          filters:
+            - RewritePath=/api/ai/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+        
+        - id: notification-health
+          uri: lb://notification-service
+          predicates:
+            - Path=/api/notifications/actuator/health/**
+          filters:
+            - RewritePath=/api/notifications/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+        
+        - id: analytics-health
+          uri: lb://analytics-service
+          predicates:
+            - Path=/api/analytics/actuator/health/**
+          filters:
+            - RewritePath=/api/analytics/actuator/health/(?<path>.*), /actuator/health/$\{path}
+            - SetPath=/actuator/health
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka}
+    enabled: true
+  instance:
+    hostname: ${HOSTNAME:gateway-service}
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}:${random.value}
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:b6fba9cb83869f61b3bbbd4542776b05877bd53f1b59f55e49844b5228ae725c}
+  expiration: ${JWT_EXPIRATION:3600000}
+
+# Management endpoints for monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# Logging configuration
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.expensetracker.gateway: DEBUG
+
