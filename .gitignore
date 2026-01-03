@@ -1,22 +1,30 @@
 # Logs
 logs/
-
-# Build artifacts
-backend/*/target/
-frontend/node_modules/
-frontend/dist/
-
-# Uploads
-uploads/
+*.log
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# IDE files
-.vscode/
-.idea/
-
 # Environment files
 .env
 .env.local
+
+# IDE files
+.idea/
+.vscode/
+
+# Java / Maven
+target/
+*.jar
+*.jar.original
+
+# Node / Frontend
+node_modules/
+dist/
+
+# Project specific
+uploads/
+frontend/node_modules/
+frontend/dist/
+backend/*/target/
