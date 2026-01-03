@@ -1,0 +1,14 @@
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/AnalyticsServiceApplication.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/client/ExpenseServiceClient.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/config/FeignConfig.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/constants/AnalyticsConstants.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/controller/AnalyticsController.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/dto/CategoryBreakdown.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/dto/MonthlyReport.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/dto/SpendingTrend.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/exception/AnalyticsException.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/exception/GlobalExceptionHandler.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/model/AnalyticsData.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/repository/AnalyticsRepository.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/service/AnalyticsService.java
+/Users/yashvinmaran/Desktop/ai-expense-tracker/backend/analytics-service/src/main/java/com/expensetracker/analytics/util/ValidationUtils.java
